@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "MAHASISWI ITEBA",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 4.7, "left": 4.6, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_ph",
+      "top": -150,
+      "left": -180,
+      "attrs": { "label": "Sensor_pH_Air" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_gas",
+      "top": -150,
+      "left": 150,
+      "attrs": { "label": "Sensor_Udara_MQ" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 180,
+      "left": -100,
+      "attrs": { "color": "red", "label": "WARNING" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 180,
+      "left": 100,
+      "attrs": { "color": "green", "label": "SAFE" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_red",
+      "top": 240,
+      "left": -100,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_green",
+      "top": 240,
+      "left": 100,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:GND.1", "pot_ph:GND", "black", [ "v-20", "h-140" ] ],
+    [ "esp:3V3", "pot_ph:VCC", "red", [ "v-40", "h-160" ] ],
+    [ "pot_ph:SIG", "esp:D32", "blue", [ "v20", "h120" ] ],
+    [ "esp:GND.2", "pot_gas:GND", "black", [ "v-20", "h140" ] ],
+    [ "esp:3V3", "pot_gas:VCC", "red", [ "v-40", "h160" ] ],
+    [ "pot_gas:SIG", "esp:D34", "orange", [ "v20", "h-120" ] ],
+    [ "esp:D12", "led_red:A", "purple", [ "v20", "h-50" ] ],
+    [ "led_red:C", "res_red:1", "black", [] ],
+    [ "res_red:2", "esp:GND.1", "black", [ "v20", "h60" ] ],
+    [ "esp:D14", "led_green:A", "green", [ "v20", "h50" ] ],
+    [ "led_green:C", "res_green:1", "black", [] ],
+    [ "res_green:2", "esp:GND.1", "black", [ "v40", "h-140" ] ]
+  ],
+  "dependencies": {}
+}
